@@ -1,0 +1,7 @@
+# Default author. Rename this file to your own slug (it becomes /author/<slug>/),
+# update every `author:` field that points to it, and adjust the details below.
+name: Editorial Team
+type: organization
+bio: The editorial team behind this site. We write clear, practical pages and update them when the facts change.
+expertise:
+  - Practical guides

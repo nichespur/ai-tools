@@ -1,0 +1,4 @@
+# Affiliate links. Content links to /go/<id>; the build turns each line into a redirect.
+# One line per link: an id (lowercase letters, digits and hyphens) and its https:// URL.
+# While this file has no links, the site shows no commission notice. Example line:
+# best-widget: https://merchant.example/product?ref=your-id

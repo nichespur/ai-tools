@@ -1,0 +1,29 @@
+{
+  // "__WORKER_NAME__" is replaced by NicheSpur when the site is created.
+  "name": "__WORKER_NAME__",
+  "main": "worker.ts",
+  "compatibility_date": "2026-01-01",
+  // The Worker imports two files the kit writes on every build (they are git-ignored).
+  "alias": {
+    "nichespur:tools-manifest": "./.nichespur/tools-manifest.json",
+    "nichespur:site-ai": "./.nichespur/site-ai.json"
+  },
+  // Only /api/* reaches the Worker first; every other path is served as a static file.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "TOOL_BUDGET", "class_name": "ToolBudget" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ToolBudget"] }],
+  // Sites share this namespace; the Worker keys each limit by host.
+  "ratelimits": [
+    { "name": "TOOL_RATE", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "workers_dev": true,
+  "preview_urls": true
+}
